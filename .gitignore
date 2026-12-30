@@ -1,0 +1,12 @@
+node_modules
+dist
+.wrangler
+*.tsbuildinfo
+playwright-report
+test-results
+
+# Secrets: only .env.example is ever committed
+.env
+.env.*
+!.env.example
+.dev.vars

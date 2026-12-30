@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard, or builds fail.
+  "name": "partygameapp",
+  "compatibility_date": "2026-12-29",
+  "assets": {
+    "directory": "./dist/",
+    // Links such as /j/CODE load the app instead of a 404.
+    "not_found_handling": "single-page-application",
+  },
+}
