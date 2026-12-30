@@ -1,0 +1,54 @@
+:root {
+  --paper: #f6f1e4;
+  --ink: #1d3a6e;
+  --stamp: #b3261e;
+  color-scheme: light;
+  font-family: ui-monospace, 'Courier New', monospace;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.sheet {
+  min-height: 100svh;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 2rem max(1.5rem, env(safe-area-inset-left));
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2rem;
+  text-align: center;
+}
+
+.stamp {
+  margin: 0;
+  padding: 0.15em 0.4em;
+  border: 0.1em solid;
+  border-radius: 0.15em;
+  color: var(--stamp);
+  font-size: clamp(2.5rem, 15vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+}
+
+.tagline {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.note {
+  margin: 0;
+  font-size: 1rem;
+}
