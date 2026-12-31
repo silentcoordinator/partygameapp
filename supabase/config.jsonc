@@ -1,0 +1,31 @@
+{
+  // The practice copy of Supabase used by tests. It does not change the real project.
+  // Reference: https://supabase.com/docs/guides/local-development/cli/config
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "partygameapp",
+
+  "api": {
+    "port": 54321,
+    "schemas": ["public"],
+    // Same as new hosted projects: nothing is reachable without an explicit grant.
+    "auto_expose_new_tables": false,
+  },
+  "db": {
+    "port": 54322,
+    "major_version": 17,
+    "seed": { "enabled": false },
+  },
+  "auth": {
+    "enable_anonymous_sign_ins": true,
+    // Tests sign in many players from one address. The hosted default is 30.
+    "rate_limit": { "anonymous_users": 10000 },
+    "email": { "enabled": false },
+  },
+
+  // Not used by the game.
+  "studio": { "enabled": false },
+  "local_smtp": { "enabled": false },
+  "storage": { "enabled": false },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false },
+}
