@@ -18,3 +18,5 @@ Small choices made while building. All are easy to change.
 - **Realtime setting:** Supabase's docs say to turn off "Allow public access" in Realtime Settings on the real project, so only private channels work.
 - **For milestone 3:** an empty or too-long name or answer is refused with a raw database error, not one of our codes. The screens should check length first.
 - **For milestone 7:** if the host hides the forged answer, the reveal still shows the real one, and reporting an unused forgery isn't possible yet.
+- **Real project:** the rules and starter deck were loaded into the hosted Supabase project on December 30, 2026, and match the tested copy. Migration file names use the version numbers Supabase recorded, so `supabase db push` won't try to load them twice.
+- **Security warnings:** Supabase's checker flags the 11 functions that signed-in players can call. That is intended: they are the only way in, and a test fails if any other function is opened.
