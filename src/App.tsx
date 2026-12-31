@@ -1,11 +1,8 @@
-import { GAME } from './config'
+import { codeInPath, usePath } from './lib/path'
+import { Home } from './screens/Home'
+import { Room } from './screens/Room'
 
 export function App() {
-  return (
-    <main className="sheet">
-      <h1 className="stamp">{GAME.name}</h1>
-      <p className="tagline">{GAME.tagline}</p>
-      <p className="note">Not playable yet. Rooms and rounds come next.</p>
-    </main>
-  )
+  const code = codeInPath(usePath())
+  return code ? <Room key={code} code={code} /> : <Home />
 }

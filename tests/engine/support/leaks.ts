@@ -1,5 +1,6 @@
 import { expect } from 'vitest'
-import type { Answers, GameState, Phone } from './table.ts'
+import type { GameState } from '../../../src/lib/state.ts'
+import type { Answers, Phone } from './table.ts'
 
 // If you add a field to get_room_state, add it here only after checking it gives nothing away.
 const STATE_KEYS =

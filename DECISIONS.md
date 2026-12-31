@@ -20,3 +20,13 @@ Small choices made while building. All are easy to change.
 - **For milestone 7:** if the host hides the forged answer, the reveal still shows the real one, and reporting an unused forgery isn't possible yet.
 - **Real project:** the rules and starter deck were loaded into the hosted Supabase project on December 30, 2026, and match the tested copy. Migration file names use the version numbers Supabase recorded, so `supabase db push` won't try to load them twice.
 - **Security warnings:** Supabase's checker flags the 11 functions that signed-in players can call. That is intended: they are the only way in, and a test fails if any other function is opened.
+
+## Milestone 3
+
+- **Supabase address and publishable key:** committed in `.env.production`, so the live site and previews work without Cloudflare settings. Supabase designs this key to be public. Previews use the same real project as the live site.
+- **Seats:** a phone remembers its last room, and its saved anonymous sign-in proves who it is. Opening the same link again returns it to the same seat. Clearing browser data loses the seat.
+- **No "Leave" button:** the rules treat leaving like being removed, so a player who tapped it by mistake couldn't come back.
+- **Removing a player** asks for confirmation, because it can't be undone.
+- **Browser tests** run against the local Supabase, never the real project. One reads the QR code from a screenshot and follows it.
+- **Starting a game** works, but shows a placeholder until milestone 4 builds the rounds.
+- **For milestone 5:** without a live connection, phones fetch every 4 seconds. That is tested for the lobby only.
