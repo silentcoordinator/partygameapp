@@ -19,6 +19,18 @@ npm run dev
 | `npm run test:e2e`           | Browser tests on a phone-sized screen                     |
 | `npm run preview:cloudflare` | Serve the build locally the way Cloudflare does           |
 
+## Game rules and database
+
+The rules live in `supabase/migrations`, as database functions. Phones only call them. To test them you need Docker running:
+
+```sh
+npm run db:start     # a private copy of Supabase on this computer
+npm run test:engine  # plays whole games against it
+npm run db:stop
+```
+
+After changing a migration, run `npm run db:reset` to rebuild the local copy. The tests only ever use the local copy, never the real project.
+
 ## Put it on Cloudflare (free plan)
 
 1. In the [Cloudflare dashboard](https://dash.cloudflare.com), open **Workers & Pages**, then **Create application**.

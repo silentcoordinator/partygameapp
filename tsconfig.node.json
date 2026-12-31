@@ -15,6 +15,7 @@
   },
   "include": [
     "vite.config.ts",
+    "vitest.engine.config.ts",
     "playwright.config.ts",
     "tests",
     "src/config.ts"
