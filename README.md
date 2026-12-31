@@ -8,15 +8,18 @@ Needs Node 22.22.2 or newer.
 
 ```sh
 npm install
+npm run db:start  # a private copy of Supabase on this computer; needs Docker
 npm run dev
 ```
+
+`npm run dev` reads `.env`. Copy `.env.example` to `.env` and fill it in with the address and publishable key that `npx supabase status` prints.
 
 | Command                      | What it does                                              |
 | ---------------------------- | --------------------------------------------------------- |
 | `npm run lint`               | ESLint and a formatting check (`npm run format` fixes it) |
 | `npm run typecheck`          | TypeScript                                                |
 | `npm test`                   | Unit tests                                                |
-| `npm run test:e2e`           | Browser tests on a phone-sized screen                     |
+| `npm run test:e2e`           | Browser tests with several phones (needs `db:start`)      |
 | `npm run preview:cloudflare` | Serve the build locally the way Cloudflare does           |
 
 ## Game rules and database
@@ -43,4 +46,6 @@ After that, every push to `main` updates the site, and other branches get their 
 
 ## Secrets
 
-Copy `.env.example` to `.env` and fill it in. Never commit `.env`. Anything starting with `VITE_` is visible to every player.
+Never commit `.env`. Anything starting with `VITE_` is visible to every player.
+
+`.env.production` holds the live site's Supabase address and publishable key. Both are meant to be public, so they are committed and Cloudflare needs no extra settings. The secret key must never go in it.
